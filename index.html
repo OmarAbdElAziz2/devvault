@@ -21,16 +21,41 @@
     <!-- Font CSS is not render-blocking: the page paints with the system fallback immediately and
          swaps when the font stylesheet lands. -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" onload="this.rel='stylesheet'" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0616'/%3E%3Cpath d='M12 10l-4 6 4 6M20 10l4 6-4 6' stroke='%23A78BFA' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <script type="module" crossorigin src="./app-DI9BI_Xv.js"></script>
     <link rel="stylesheet" crossorigin href="./style-BNg2knP1.css">
-  <link rel="icon" href="brand/mark.svg" type="image/svg+xml">
-  <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="brand/apple-touch-180.png">
-  <meta property="og:image" content="brand/og-1200x630.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+<link rel="icon" href="brand/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="brand/apple-touch-180.png">
+<meta property="og:image" content="brand/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="DevVault">
+<meta property="og:description" content="The developer workspace">
+
+<script>
+(function(){
+  var IMG='<img data-brand="1" src="brand/mark.svg" alt="" style="width:100%;height:100%;display:block;border-radius:inherit">';
+  var NAMES=["DevVault","ديف فولت","Dukkan"];
+  function fix(){
+    var all=document.querySelectorAll('p,div,span,h1,strong');
+    for(var i=0;i<all.length;i++){
+      var el=all[i];
+      if(el.children.length) continue;
+      if(NAMES.indexOf((el.textContent||"").trim())<0) continue;
+      var holder=el.parentElement&&el.parentElement.previousElementSibling;
+      if(!holder||holder.querySelector('[data-brand]')) continue;
+      if(!holder.querySelector('svg,span,img')) continue;
+      holder.style.background='none';holder.style.boxShadow='none';holder.style.padding='0';
+      holder.innerHTML=IMG;
+    }
+  }
+  document.addEventListener('DOMContentLoaded',fix);
+  setTimeout(fix,200);setTimeout(fix,800);setTimeout(fix,2000);
+  try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+})();
+</script>
   </head>
   <body>
     <div id="root"></div>
