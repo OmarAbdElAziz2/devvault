@@ -1,0 +1,1 @@
+(function(){"use strict";self.onmessage=async s=>{try{const e=await fetch(s.data.url);if(!e.ok||!e.body)throw new Error(`index ${e.status}`);const t=await new Response(e.body.pipeThrough(new DecompressionStream("gzip"))).text(),o=JSON.parse(t);self.postMessage({ok:!0,rows:o})}catch(e){self.postMessage({ok:!1,error:String(e?.message||e)})}}})();
